@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ticket-service
+  datasource:
+    url: ${ORACLE_URL}                 # jdbc:oracle:thin:@<alias_high>?TNS_ADMIN=/opt/oracle/wallet
+    username: ${ORACLE_USER}
+    password: ${ORACLE_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}     # 'update' crea las tablas si no existen. Usa 'validate' si las creas con sql/create_tables.sql
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+
+app:
+  security:
+    issuer: ${JWT_ISSUER}              # debe coincidir EXACTO con el claim "iss" del token
+    jwk-set-uri: ${JWT_JWK_SET_URI}
+    audience: ${JWT_AUDIENCE:}         # claim "aud" esperado (vacío = no validar)
+    roles-claim: ${JWT_ROLES_CLAIM:roles}
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    bucket: ${S3_BUCKET}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
